@@ -4,7 +4,8 @@ import { MusicComponent } from './music-component/music-component';
 import { AboutComponent } from './about-component/about-component';
 
 export const routes: Routes = [
+    { path: '', component: HomeComponent},
     { path: 'home', component: HomeComponent},
     { path: 'music', component: MusicComponent},
-    { path: 'about', component: AboutComponent},
+    { path: 'about', component: AboutComponent}
 ];
