@@ -1,1 +1,50 @@
-<p>music-component works!</p>
+<!-- /*
+ * File: music-component.html
+* Author: Lovas Viktor
+* Copyright: 2026, Lovas Viktor
+* Group: Szoft II-E
+* Date: 2026-12-08
+* Github: https://github.com/LoViki
+* Licenc: MIT
+*/ -->
+
+<!-- <p>music-component works!</p> -->
+
+<h2>Albumok</h2>
+
+<table class="table table-striped table-info">
+    <thead>
+        <tr>
+            <th>Előadó</th>
+            <th>Album címe</th>
+            <th>Kiadás éve</th>
+            <th>Műfaj (pl. rock, pop, jazz)</th>
+            <th>Hossz (percben)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for( album of albumok ; track album.cim ){
+            <tr>
+                <td>{{ album.eloado }}</td>
+                <td>
+                    {{ album.cim }}
+                    @if(album.hossz > 50){
+                        <span class="badge text-bg-success">
+                            Dupla album
+                        </span>
+                    }
+                </td>
+                <td>{{ album.ev }}</td>
+                <td>{{ album.mufaj }}</td>
+                <td>{{ album.hossz }}</td>                
+            </tr>
+        }
+        <tr>
+            <td>Összes hossz:</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>{{ osszesHossz }}</td>
+        </tr>
+    </tbody>
+</table>
